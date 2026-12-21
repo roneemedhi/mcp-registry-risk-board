@@ -1,0 +1,16 @@
+{
+ "name": "MCP Registry Risk Board",
+ "short_name": "MCP Registry Risk Board",
+ "start_url": ".",
+ "scope": ".",
+ "display": "standalone",
+ "background_color": "#17171C",
+ "theme_color": "#17171C",
+ "icons": [
+  {
+   "src": "favicon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml"
+  }
+ ]
+}
