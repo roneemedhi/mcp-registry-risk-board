@@ -1,5 +1,5 @@
 
-/* v1.2.0 archetype stage + unique layout */
+/* stage components (functional, shared) */
 .stage{margin:8px 0 4px;scroll-margin-top:120px}
 #dashboard,#atlas,#about{scroll-margin-top:110px}
 .stage-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:12px}
@@ -113,11 +113,34 @@
 .gauge b{position:relative;display:flex;height:100%;align-items:center;justify-content:center}
 @media(max-width:760px){.mission{grid-template-columns:1fr}.lane{grid-template-columns:64px 1fr}.perm-grid{grid-template-columns:minmax(92px,1.4fr) repeat(4,.7fr)}.stage-body{padding:14px}}
 @media(prefers-reduced-motion:reduce){.ticker span,.cursor,.token{animation:none!important}.plane,.gauge i{transition:none!important}}
-/* vault layout variant */
-:root{--radius:10px}
-body{font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background-image:repeating-linear-gradient(45deg,color-mix(in srgb,var(--ink) 6%,transparent) 0 2px,transparent 2px 18px);}
-.card{border-radius:10px}
-header{position:fixed;top:auto;bottom:14px;left:50%;transform:translateX(-50%);width:min(1060px,94vw);border:1px solid var(--line);border-radius:24px;box-shadow:0 18px 44px rgba(0,0,0,.22)}body{padding-bottom:118px}
-@media(min-width:901px){#dashboard>*:nth-child(1){grid-column:span 8;order:2}#dashboard>*:nth-child(2){grid-column:span 4;order:1}#dashboard>*:nth-child(3){order:3}.kpis{grid-template-columns:1fr}}
-.bar{height:22px;border-radius:6px}.bar i{background:repeating-linear-gradient(90deg,var(--accent) 0 22px,color-mix(in srgb,var(--accent) 60%,#fff) 22px 26px);border-radius:6px}
-.term{border-radius:var(--radius);min-height:104px;background:linear-gradient(150deg,var(--surface),color-mix(in srgb,var(--accent) 14%,var(--surface)))}
+
+/* v2.0.0 bespoke design system (anti-slop: silhouette first) */
+body{font-family:var(--v2font)}
+.heroart{animation:none}.score{animation:none}.card,.term{animation:none}
+.btn.primary{background-image:none}.btn.primary:hover{animation:none}
+.stage{scroll-margin-top:96px}#dashboard,#atlas,#about{scroll-margin-top:96px}
+.v2-banner{font-family:var(--v2font)}
+@media(max-width:760px){.hero{padding-top:26px}.stage-body{padding:14px}h1{font-size:clamp(2rem,10vw,3rem)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* v2 design system: mcp-registry-risk-board */
+:root{--bg:#f5f0e6;--ink:#2a2118;--accent:#9a7b2d;--accent-ink:#ffffff;--surface:#fffaf0;--card:#faf4e8;--muted:#746650;--line:#ddd0b4;--v2font:Georgia,'Times New Roman',serif}
+[data-theme=dark]{--bg:#100e0c;--ink:#f0e6d2;--accent:#c9a227;--accent-ink:#241a00;--surface:#1c1915;--card:#171410;--muted:#b3a488;--line:#3a3226}
+
+body{background-image:repeating-linear-gradient(45deg,rgba(201,162,39,.05) 0 2px,transparent 2px 14px)}
+header{background:#100e0c;border-bottom:3px double var(--accent)}.brand{letter-spacing:.14em;text-transform:uppercase}.brand b{background:var(--accent);color:#241a00;border-radius:50%;padding:6px 9px}
+main.wrap{max-width:1080px}.v2-banner{text-align:center;letter-spacing:.34em;font-size:.72rem;color:var(--accent);padding:24px 0 0}
+.hero{display:block;text-align:center;padding:26px 0 18px}.hero h1{font-weight:500;font-size:clamp(2.6rem,6vw,4.8rem)}.hero .lede{margin-inline:auto}.hero .actions{justify-content:center}.heroart{display:none}
+.stage-head{justify-content:center;text-align:center}.stage-head p{width:100%}
+.stage-body{border:3px double var(--accent);border-radius:8px;background:linear-gradient(180deg,#1c1915,#12100e);box-shadow:inset 0 0 80px rgba(0,0,0,.6)}
+.perm-name,.perm{border-radius:4px}.card{border:1.5px solid var(--line);border-radius:8px}
+.btn{border-radius:4px;letter-spacing:.1em;text-transform:uppercase;font-size:.85rem}.chip{border-color:var(--accent);background:transparent}
+.term{border-radius:4px;border-top:4px solid var(--accent)}.kpi{border-radius:6px;text-align:center}.kpi b{color:var(--accent)}
+footer{border-top:3px double var(--accent);letter-spacing:.2em;text-transform:uppercase;font-size:.78rem}
+
+/* v2 QA fixes */
+.v2-banner{overflow-wrap:anywhere}
+@media(max-width:900px){.hero{grid-template-columns:1fr!important}.heroart{min-height:220px}}
+@media(max-width:480px){.brand{letter-spacing:.02em}.v2-banner{letter-spacing:.14em}header .wrap{padding:0 12px}}
+
+@media(max-width:900px){#dashboard .span4,#dashboard .span8,#dashboard .span12{grid-column:span 12!important}}
