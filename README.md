@@ -2,8 +2,8 @@
 
 Govern MCP tools before they govern you.
 
-## Live Production App
-https://mcprisk.productbyronee.me/
+🚀 **Live Interactive Demo:** [Launch App](https://mcprisk.productbyronee.me)  
+🌐 **Full Executive Portfolio:** [productbyronee.me](https://productbyronee.me)
 
 ## Who it helps
 Teams adopting MCP. MCP servers multiply, permissions and data access are invisible.
