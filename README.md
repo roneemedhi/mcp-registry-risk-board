@@ -38,7 +38,7 @@ Architecture, threat model, SLOs, runbook and an honest concept-by-concept map l
 
 ## Design
 
-Bespoke design system: bank vault charcoal and gold, permission doors, formal serif. Distinct first-viewport silhouette and page architecture, purposeful motion with reduced-motion support, dark and light themes, English, Hindi and Spanish.
+Permission register ledger with a table-first risk register, exposure classes, control rules and a named-owner kill-switch rule. Warm slate-blue workspace, responsive phone, tablet and desktop layouts, dark and light themes, reduced-motion support, English, Hindi and Spanish.
 
 ## Contributing
 
