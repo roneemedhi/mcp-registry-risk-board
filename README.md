@@ -1,49 +1,52 @@
 # MCP Registry Risk Board
 
-Assess MCP server permissions, data access and ownership risk before teams adopt new tools.
+> Govern MCP tools before they govern you.
 
-**Live Interactive Demo:** [Launch App](https://mcprisk.productbyronee.me)
+Teams adopt Model Context Protocol servers one at a time, and each one quietly brings permissions, data access and an owner nobody wrote down. This board helps you assess a server before adoption, so the decision is recorded while it is still cheap to say no.
 
-**Full Executive Portfolio:** [productbyronee.me](https://productbyronee.me)
+🚀 **Live Interactive Demo:** [Launch App](https://mcprisk.productbyronee.me)  
+🌐 **Full Executive Portfolio:** [productbyronee.me](https://productbyronee.me)
 
-![MCP Registry Risk Board preview](docs/preview.svg)
+![MCP Registry Risk Board showing Govern MCP tools before they govern you, control score 64 and the permission register](docs/preview-desktop.jpg)
 
-## Overview
+## Who it is for
 
-Govern MCP tools before they govern you.
+Platform, security and product teams deciding which MCP servers their organisation should allow.
 
-Teams adopting MCP. MCP servers multiply, permissions and data access are invisible.
+## What it does
 
-## Key Capabilities
+- Control score for your MCP estate, with register rules stated up front.
+- Permission register, exposure, class and control rule for each entry, write access and PII access included.
+- Read only by default, write access needs proof, every server has a named owner and a kill switch.
+- Live inputs, recommendations and report export, saved on your device.
+- AI Concept Atlas, 710 terms, covering least privilege, audit trail and sandboxing.
 
-- Dashboard with live inputs, score, KPI cards, chart, detail table, recommendations, saved on-device state and report export.
-- Searchable AI Concept Atlas with 710 AI terms across 12 categories, plain-English definition, why it matters, example, risk and related terms.
-- Contextual concept chips, English, Hindi and Spanish UI switcher, dark and light mode, reduced-motion support, responsive mobile-first layout.
-- Free to use, no sign-up, no payments. Premium help is enquiry-only via the portfolio.
+## What to try first
 
-## Tech Stack
+1. Pick a server you are considering and record what it can access.
+2. Score permissions, data sensitivity and ownership.
+3. Export the board for the adoption decision, with the riskiest item first.
 
-- JavaScript, HTML and CSS, static site with no backend and no database.
-- State saves on the device only. No secrets are stored in this repository.
+## Status
 
-## Quickstart
+Free to use, no sign-up, no payments. Premium help is enquiry only via [productbyronee.me](https://productbyronee.me).
 
-Open `index.html` through any static server, for example `python3 -m http.server 8000`, then visit http://localhost:8000.
+## Run locally
 
-Run the tests with `npm test`.
+```bash
+python3 -m http.server 8000
+# visit http://localhost:8000
+npm test
+```
 
-## Engineering
+## Tech stack
 
-Architecture, threat model, SLOs, runbook and an honest concept-by-concept map live in [ENGINEERING.md](ENGINEERING.md).
-
-## Design
-
-Permission register ledger with a table-first risk register, exposure classes, control rules and a named-owner kill-switch rule. Warm slate-blue workspace, responsive phone, tablet and desktop layouts, dark and light themes, reduced-motion support, English, Hindi and Spanish.
+JavaScript, HTML and CSS, static site with no backend and no database. State saves on your device only. Searchable AI Concept Atlas, 710 terms across 12 categories, verified in source. English, Hindi and Spanish, dark and light, reduced-motion support.
 
 ## Contributing
 
-Issues and pull requests are welcome. Please keep changes focused and describe how you tested them.
+Issues and pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first, keep changes focused, and describe how you tested them. Never commit secrets, API keys or personal information.
 
 ## Licence
 
-MIT
+MIT, see [LICENSE](LICENSE).
