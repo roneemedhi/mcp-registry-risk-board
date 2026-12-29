@@ -9,6 +9,8 @@ Teams adopt Model Context Protocol servers one at a time, and each one quietly b
 
 ![MCP Registry Risk Board showing Govern MCP tools before they govern you, control score 64 and the permission register](docs/preview-desktop.jpg)
 
+![Phone preview](docs/preview-phone.jpg)
+
 ## Who it is for
 
 Platform, security and product teams deciding which MCP servers their organisation should allow.
