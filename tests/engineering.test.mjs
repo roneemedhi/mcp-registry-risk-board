@@ -34,12 +34,16 @@ test("health, robots, sitemap, manifest, security.txt are valid", () => {
 
 test("index has accessibility and resilience hooks, no inline scripts", () => {
   const html = read("index.html");
-  for (const s of ['lang="en"', "skip-link", 'aria-live="polite"', 'id="app-error"', 'id="offline-banner"',
-                   "<noscript>", 'rel="manifest"', "https://auth.productbyronee.me/admin-check.js"])
+  for (const s of ['lang="en"', 'class="skip-link" href="#main"', 'id="main"', 'tabindex="-1"',
+                   'aria-live="polite"', 'id="offline"', 'role="status"',
+                   'rel="manifest"', "https://auth.productbyronee.me/admin-check.js"])
     assert.ok(html.includes(s), "missing " + s);
+  assert.ok(html.indexOf('class="skip-link"') < html.indexOf("<header"), "skip-link before header");
   assert.ok(!/<script(?![^>]*src=)/.test(html), "inline script would break CSP");
-  const css = read("src/styles.css");
+  const css = read("src/redesign.css");
   assert.ok(css.includes(":focus-visible") && css.includes("prefers-reduced-motion"));
+  assert.ok(css.includes(".skip-link{position:absolute;left:-9999px"), "skip-link hidden until focus");
+  assert.ok(css.includes(".skip-link:focus{left:0}"), "skip-link visible on focus");
 });
 
 test("sanitisation whitelists keys, clamps numbers, rejects bad selects", () => {
