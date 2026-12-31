@@ -31,7 +31,7 @@ Platform, security and product teams deciding which MCP servers their organisati
 
 ## Batch 3 flagship revamp (prepared, not yet deployed)
 
-- 3D risk walkthrough: orbit stations for write access, PII access, unreviewed, unsandboxed, unowned servers and overall risk, each showing its real computed risk contribution from your inputs, with hotspots, a guided tour, zoom, reset, an accessible station list, and a flat fallback for reduced-motion and low-power devices.
+- Previous structure restored (31 Dec 2026): the 3D walkthrough was removed entirely, with no flat substitute, because a gate checklist and a risk grid do not need 3D exploration. Alignment, theme, clamped-input and CSP fixes are retained.
 - Light and dark themes from semantic tokens, applied before first paint by an external `src/theme.js` (stored choice first, then system preference), so there is no flash of the wrong theme.
 - Alignment pass: centred max-width layout, equal-height cards, 48px controls, no horizontal overflow from phone to wide desktop.
 - Honest number limits: every numeric input is kept between 0 and 1,000,000, then inside its field range, with a plain-English explanation when an entry is corrected. Zero servers shows an honest empty-register state instead of a fake score. Zero, negative and over-cap examples are illustrated live in the app. Sample data is fictional and labelled as such.

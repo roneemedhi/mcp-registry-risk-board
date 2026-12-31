@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert";
-import { CONFIG, compute, stations, clampNumber, sanitizeInputs, orbitTransform, MAX_INPUT } from "../src/logic.js";
+import { CONFIG, compute, clampNumber, sanitizeInputs, MAX_INPUT } from "../src/logic.js";
 
 test("clampNumber handles negative, zero, over-cap, empty and non-numbers", () => {
   assert.equal(clampNumber(-50).value, 0);
@@ -31,24 +31,6 @@ test("zero servers is an honest empty register, not a fake score", () => {
   assert.equal(r.empty, true);
   assert.match(r.verdict, /No servers registered yet/);
   assert.equal(r.kpis[1][1], "not scored");
-  const st = stations({ ...CONFIG.defaults, servers: 0 });
-  assert.equal(st.length, 1);
-  assert.match(st[0].detail, /nothing to score yet/i);
 });
 
-test("stations carry real computed risk contributions", () => {
-  const st = stations(CONFIG.defaults);
-  assert.equal(st.length, 6);
-  const write = st.find(s => s.id === "write");
-  assert.match(write.metric, /35% exposure, adds 12\.3 risk points/);
-  assert.equal(st.at(-1).id, "overall");
-  assert.match(st.at(-1).metric, /Risk \d+\/100 across 12 servers/);
-  const calm = stations({ servers: 3, write: 0, pii: 0, reviewed: 100, owners: 100, sandbox: 100 });
-  assert.ok(calm.every(s => s.status === "PASS"));
-});
 
-test("orbit geometry is finite and zoom is bounded", () => {
-  assert.match(orbitTransform(1, 0, 6, 1), /rotateY\(60deg\)/);
-  assert.match(orbitTransform(0, 0, 6, 99), /\* 1\.3\)/);
-  assert.ok(!/NaN|Infinity/.test(orbitTransform(0, 0, 0, NaN)));
-});

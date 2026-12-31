@@ -56,8 +56,8 @@ export function fmt(n) {
   return String(Math.round(v * 100) / 100);
 }
 
-// Risk dimensions with their real weight in the score, so each walkthrough
-// station can show its true computed contribution in points.
+// Risk dimensions with their real weight in the score, so the board
+// can show each dimension's true computed contribution in points.
 const DIMS = [
   ["Write access", "write", .35, "Servers that can change data, not only read it.", "Approval gate"],
   ["PII access", "pii", .35, "Servers that can reach personal data.", "Data minimisation"],
@@ -96,47 +96,4 @@ export function compute(raw) {
     series: DIMS.map(d => [d[0] === "Write access" ? "Write" : d[0] === "PII access" ? "PII" : d[0], exposure(v, d[1])]),
     rows, recs, values: v
   };
-}
-
-// Walkthrough stations carry the real computed risk contribution of each
-// dimension, plus ownership as a tracked control and an overall station.
-export function stations(raw) {
-  const r = compute(raw), v = r.values;
-  if (r.empty) {
-    return [{
-      id: "empty", name: "Empty register", status: "WARN",
-      metric: "0 servers registered",
-      detail: "There is nothing to score yet. Register your first MCP server above and the risk stations will appear with real numbers."
-    }];
-  }
-  const list = DIMS.map(d => {
-    const exp = exposure(v, d[1]);
-    const points = Math.round(exp * d[2] * 10) / 10;
-    return {
-      id: d[1], name: d[0], status: points >= 15 ? "FAIL" : points >= 7 ? "WARN" : "PASS",
-      metric: fmt(exp) + "% exposure, adds " + fmt(points) + " risk points",
-      detail: d[3] + " Control rule: " + d[4].toLowerCase() + ". This dimension contributes " + fmt(points) + " of the " + r.risk + " risk points."
-    };
-  });
-  list.push({
-    id: "owners", name: "Unowned servers", status: 100 - v.owners >= 50 ? "FAIL" : 100 - v.owners >= 20 ? "WARN" : "PASS",
-    metric: fmt(100 - v.owners) + "% without a named owner",
-    detail: "Ownership is tracked as a control, it is not part of the risk score formula. Every server still needs a named owner and a kill switch."
-  });
-  list.push({
-    id: "overall", name: "Overall risk", status: r.risk >= 65 ? "FAIL" : r.risk >= 40 ? "WARN" : "PASS",
-    metric: "Risk " + r.risk + "/100 across " + fmt(v.servers) + " servers",
-    detail: r.verdict + ". Review the highest-contributing dimension first, not the average."
-  });
-  return list;
-}
-
-// Pure orbit geometry, shared by the 3D ring and its tests.
-export function orbitTransform(index, active, total, zoom = 1) {
-  const step = total > 0 ? 360 / total : 0;
-  const angle = (index - active) * step;
-  const z = clamp(zoom, 0.7, 1.3);
-  // Counter-rotation keeps each station facing the viewer, so every
-  // hotspot stays a full-size, readable target while it orbits.
-  return "rotateY(" + fmt(angle) + "deg) translateZ(calc(var(--orbit-radius) * " + fmt(z) + ")) rotateY(" + fmt(-angle) + "deg)";
 }
